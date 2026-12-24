@@ -1,6 +1,6 @@
-# Lead desk
+# Following up sales enquiries (Lead desk)
 
-An n8n system that takes in sales leads, scores them with an LLM and answers price questions without making prices up.
+Built with n8n. It takes in sales enquiries, scores them with an AI model and answers price questions without making prices up.
 
 ## What it does
 
@@ -10,7 +10,7 @@ An n8n system that takes in sales leads, scores them with an LLM and answers pri
 | Error alert | Logs any failed run and emails the owner |
 | Price answers | The model picks a service code. The price comes from the database, never from the model |
 
-## Reliability choices
+## How it handles problems
 
 - A repeated lead is saved once.
 - The model and database steps retry three times.

@@ -1,11 +1,11 @@
 """Writes the three n8n workflow files. Edit here, then run: python build.py"""
 import json, os, uuid
 
-LLM_URL = os.getenv("LLM_URL", "https://api.groq.com/openai/v1/chat/completions")
-MODEL = "openai/gpt-oss-20b"
+LLM_URL = os.getenv("LLM_URL", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
+MODEL = "gemini-3.5-flash-lite"
 PG = {"postgres": {"id": "leaddeskPostgres", "name": "Lead desk database"}}
 SMTP = {"smtp": {"id": "leaddeskSmtp01", "name": "Lead desk email"}}
-KEY = {"httpHeaderAuth": {"id": "leaddeskGroq01", "name": "Groq key"}}
+KEY = {"httpHeaderAuth": {"id": "leaddeskGemini01", "name": "Gemini key"}}
 # Change these two to your own address before you import.
 OWNER = os.getenv("OWNER_EMAIL", "you@example.com")
 SENDER = os.getenv("SENDER_EMAIL", OWNER)
@@ -53,7 +53,7 @@ def llm(name, x, y):
 def form(name, x, y, path, title, fields, extra=None):
     return node(name, "formTrigger", 2.2, x, y,
                 {"path": path, "formTitle": title, "formFields": {"values": fields},
-                 "options": {"appendAttribution": False}, **(extra or {})}, webhookId=path)
+                 "options": {"appendAttribution": False, "path": path}, **(extra or {})}, webhookId=path)
 
 def wire(links):
     out = {}

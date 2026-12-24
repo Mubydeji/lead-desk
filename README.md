@@ -23,7 +23,7 @@ An n8n system that takes in sales leads, scores them with an LLM and answers pri
 
 1. Install Node.js 24, then run `npm install -g n8n@2.50.20`.
 2. Create a free Supabase project. Open SQL Editor, paste `schema.sql` and run it.
-3. Create a free Groq API key.
+3. Create a free Gemini API key in Google AI Studio.
 4. In your Google account, turn on 2-Step Verification and create an app password.
 5. Copy `credentials.example.json` to `credentials.json` and fill it in. For the database, use the "Session pooler" details from Supabase. Never share or upload this file.
 6. Change `you@example.com` to your email: set `OWNER` in `build.py`, then run `python build.py`.
@@ -45,14 +45,18 @@ Approval links in the emails point to localhost, so open them on the same comput
 
 ## Testing done
 
-Run on n8n 2.50.20 with a local PostgreSQL 16 database, a stand-in model and a stand-in mail server:
+Local run on n8n 2.50.20 with a PostgreSQL 16 database, a stand-in model and a stand-in mail server:
 good lead, duplicate, bad input, low score, unreadable model reply, model outage, price in a draft,
 approve, decline, known price, unknown price and a database failure.
 
-Not yet tested: real Groq, Gmail, Supabase, Windows, and a live company website lookup.
+Online run on n8n Cloud with Gemini, Gmail and Supabase:
+good lead with email approval, duplicate, bad input, known price, unknown price, a database failure
+with its alert, and both public forms loading.
+
+Not yet tested: Windows, and a live company website lookup.
 
 ## Limits
 
 - Sample prices are made up.
-- Runs on one laptop. A live version needs a server, a public address and spam protection on the forms.
+- The forms are public and have no spam protection.
 - The example database setting encrypts the connection but does not check the server certificate.
